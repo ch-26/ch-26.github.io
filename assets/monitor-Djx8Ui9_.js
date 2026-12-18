@@ -1,0 +1,1 @@
+import"./400-CG71O5Ew.js";var e=document.querySelectorAll(`nav button`),t=document.querySelectorAll(`main section`),n=document.querySelector(`#tab-path`);for(let r of e)r.addEventListener(`click`,()=>{let i=r.dataset.tab;e.forEach(e=>e.classList.toggle(`active`,e===r)),t.forEach(e=>e.hidden=e.id!==i),n.textContent=i,document.querySelector(`main`).scrollTop=0});

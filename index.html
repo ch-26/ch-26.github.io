@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carlos - Portfolio</title>
+    <style>:root{--panel:#1e1812d9;--border:#1b130c;--text:#f4ecd8;--accent:#ffd86b}body{background:#1c2a52;margin:0;font-family:Pixelify Sans,Courier New,monospace;overflow:hidden}#screen-layer{z-index:0;pointer-events:none;position:absolute;inset:0}#screen-layer iframe{pointer-events:none!important}canvas{z-index:1;display:block;position:absolute;top:0;left:0}#labels{z-index:2}#nav,#hint,#location,#title{z-index:10}#labels{pointer-events:none;position:absolute;inset:0}button{color:var(--text);background:var(--panel);border:3px solid var(--border);cursor:pointer;text-shadow:2px 2px #000;padding:8px 14px;font:500 17px Pixelify Sans,Courier New,monospace;box-shadow:inset -3px -3px #00000059,inset 3px 3px #ffffff26}button:hover,button:focus-visible{color:var(--accent);outline:none}.sign-label{pointer-events:auto;font-size:18px;transition:transform .15s,opacity .3s}.sign-label:hover{transform:scale(1.1)}body:not(.at-home) .sign-label{opacity:0;pointer-events:none}#title{text-align:right;pointer-events:none;color:#fff;text-shadow:4px 4px #3f3f3f;transition:opacity .6s,transform .6s;position:fixed;top:5vh;right:3.5vw}#title h1{letter-spacing:1px;margin:0;font-size:clamp(32px,5.4vw,76px);font-weight:700;line-height:.95}#title h1 span{display:block}#title p{color:var(--accent);background:var(--panel);border:3px solid var(--border);text-shadow:2px 2px #000;margin:14px 0 0;padding:4px 10px;font-size:clamp(16px,1.6vw,22px);display:inline-block}body:not(.at-home) #title{opacity:0;transform:translateY(-20px)}@media (width>=701px){#title{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}}.name-tag{color:var(--accent);background:var(--panel);border:3px solid var(--border);text-shadow:2px 2px #000;white-space:nowrap;padding:4px 10px;font-size:clamp(14px,1.5vw,20px);transition:opacity .6s}body:not(.at-home) .name-tag,body.debug .name-tag{opacity:0}#hint{color:var(--text);background:var(--panel);border:3px solid var(--border);text-shadow:2px 2px #000;padding:8px 16px;font-weight:700;transition:opacity .3s;position:fixed;bottom:24px;left:50%;transform:translate(-50%)}body:not(.at-home) #hint{opacity:0}#nav{flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:0 12px;transition:opacity .3s;display:flex;position:fixed;top:16px;left:0;right:0}#nav[hidden]{display:none}#nav-links{flex-wrap:wrap;justify-content:center;gap:6px;display:flex}#nav button.active{color:var(--accent);border-color:var(--accent)}#location{color:var(--text);text-shadow:3px 3px #000;font-size:28px;font-weight:700;position:fixed;bottom:24px;left:50%;transform:translate(-50%)}body.moving #nav,body.moving #location{opacity:.3;pointer-events:none}body.debug #nav,body.debug #hint,body.debug #location,body.debug #title{display:none}@media (width<=700px){#title{text-align:center;top:4vh;left:0;right:0}#title h1{font-size:30px}#title h1 span{display:inline}#nav{top:auto;bottom:16px}#nav button{padding:7px 10px;font-size:15px}body.at-home #btn-outside,body.at-home #btn-prev,body.at-home #btn-next,#hint{display:none}#location{font-size:22px;top:16px;bottom:auto}}</style>
+    <script type="module" crossorigin src="/assets/main-CWMImIcd.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/400-CG71O5Ew.js">
+    <link rel="stylesheet" crossorigin href="/assets/400-DkIhA6vp.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-BFPHKus4.css">
+  </head>
+  <body class="at-home">
+    <header id="title">
+      <h1><span>Carlos</span> <span>Humberto</span> <span>Jhon</span></h1>
+      <p>Computer Science Student</p>
+    </header>
+    <div id="hint">Click a sign to explore</div>
+
+    <nav id="nav" hidden>
+      <button id="btn-outside" title="Back outside (Esc)">⌂ Outside</button>
+      <button id="btn-prev" title="Previous (←)">◀</button>
+      <div id="nav-links"></div>
+      <button id="btn-next" title="Next (→)">▶</button>
+    </nav>
+    <div id="location"></div>
+
+  </body>
+</html>
