@@ -1,0 +1,18 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.vite/
+.pages-preview/
+coverage/
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+*.local
+*.log
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

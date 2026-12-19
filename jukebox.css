@@ -1,0 +1,36 @@
+.music-hover { cursor: pointer; }
+#jukebox::backdrop { background: #090612ab; }
+#jukebox {
+  box-sizing: border-box; width: min(540px, 94vw); max-height: 94dvh;
+  background: #c6c6c6; color: #25242b; border: 4px solid #131117;
+  padding: clamp(12px, 3vw, 22px); font-size: 19px;
+  box-shadow: inset 5px 5px white, inset -5px -5px #58565e, 8px 8px #0006;
+}
+#jukebox header, #jukebox label, .deck {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+#jukebox h2 { margin: 0; font-size: 30px; text-shadow: 2px 2px white; }
+#jukebox button { background: #64616b; border-color: #15141a; }
+#jukebox button:is(:hover,:focus-visible):enabled {
+  outline: 3px solid white; outline-offset: -5px; background: #535575;
+}
+#close-music { font-size: 26px; line-height: 1; padding: 4px 10px 7px; }
+#discs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 16px 0; }
+#discs button {
+  background: #484650; padding: 16px 2px; color: white; font-size: clamp(15px, 3.5vw, 19px);
+  box-shadow: inset 4px 4px #282630, inset -4px -4px #93919c;
+}
+#discs button[aria-pressed=true] { border-color: var(--disc); background: #282634; }
+#discs svg { width: min(72px, 16vw); filter: drop-shadow(3px 4px #0005); }
+#discs small { display: block; color: var(--disc); margin: 10px 0 4px; font-size: 14px; }
+.deck { background: #211f28; padding: 10px; color: #ffdc83; border: 3px inset #97959c; }
+#play-music { min-width: 86px; }
+#play-music:disabled { opacity: .5; cursor: default; }
+#jukebox label { margin-top: 12px; }
+#volume { flex: 1; min-width: 0; accent-color: #43395d; cursor: pointer; height: 30px; }
+@media (max-width: 450px) {
+  #discs { grid-template-columns: 1fr; }
+  #discs button { display: flex; align-items: center; gap: 18px; text-align: left; padding: 9px 16px; font-size: 19px; }
+  #discs svg { width: 44px; }
+  #discs small { margin: 0; }
+}

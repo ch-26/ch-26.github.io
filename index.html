@@ -2,12 +2,184 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>My first three.js app</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carlos - Portfolio</title>
     <style>
-      body { margin: 0; }
+      :root {
+        --panel: rgba(30, 24, 18, 0.85);
+        --border: #1b130c;
+        --text: #f4ecd8;
+        --accent: #ffd86b;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #1c2a52;
+        font-family: 'Pixelify Sans', 'Courier New', monospace;
+      }
+      /* Layers, back to front: monitor web page -> 3D canvas -> 3D-pinned labels -> UI */
+      #screen-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+      #screen-layer iframe { pointer-events: none !important; } /* mouse is forwarded in monitorScreen.js */
+      canvas { display: block; position: absolute; top: 0; left: 0; z-index: 1; }
+      #labels { z-index: 2; }
+      .profile-link { cursor: pointer; }
+      #sword-tip {
+        position: fixed; z-index: 12; pointer-events: none;
+        padding: 6px 12px; background: #130822f5;
+        border: 2px solid #6440a5; box-shadow: 0 0 0 3px #0c0614;
+        font-size: 20px; text-shadow: 2px 2px #000;
+      }
+      #nav, #hint, #location, #title { z-index: 10; }
+
+
+      /* Layer for labels pinned to 3D positions (CSS2DRenderer) */
+      #labels { position: absolute; inset: 0; pointer-events: none; }
+
+      /* Shared blocky Minecraft-ish button look */
+      button {
+        font: 500 17px 'Pixelify Sans', 'Courier New', monospace;
+        color: var(--text);
+        background: var(--panel);
+        border: 3px solid var(--border);
+        box-shadow: inset -3px -3px 0 rgba(0,0,0,0.35), inset 3px 3px 0 rgba(255,255,255,0.15);
+        padding: 8px 14px;
+        cursor: pointer;
+        text-shadow: 2px 2px 0 #000;
+      }
+      button:hover, button:focus-visible { color: var(--accent); outline: none; }
+
+      /* Labels on the signpost boards */
+      .sign-label {
+        pointer-events: auto;
+        font-size: 18px;
+        transition: transform 0.15s, opacity 0.3s;
+      }
+      .sign-label.is-lit, .sign-label:hover, .sign-label:focus-visible {
+        color: var(--accent); border-color: var(--accent);
+      }
+      canvas.sign-hover { cursor: pointer; }
+      body:not(.at-home) .sign-label { opacity: 0; pointer-events: none; }
+
+      /* Name + role on the home view (top-right, fades out when you go inside) */
+      #title {
+        position: fixed; top: 5vh; right: 3.5vw;
+        text-align: right; pointer-events: none;
+        color: #ffffff;
+        /* Hard, offset shadow like Minecraft's own text */
+        text-shadow: 4px 4px 0 #3f3f3f;
+        transition: opacity 0.6s, transform 0.6s;
+      }
+      #title h1 {
+        margin: 0;
+        font-size: clamp(32px, 5.4vw, 76px);
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: 1px;
+      }
+      #title h1 span { display: block; }
+      #title p {
+        display: inline-block;
+        margin: 14px 0 0;
+        padding: 4px 10px;
+        font-size: clamp(16px, 1.6vw, 22px);
+        color: var(--accent);
+        background: var(--panel);
+        border: 3px solid var(--border);
+        text-shadow: 2px 2px 0 #000;
+      }
+      body:not(.at-home) #title { opacity: 0; transform: translateY(-20px); }
+
+      /* On wide screens the 3D name model replaces this HTML title. It stays in the
+         page (visually hidden) so screen readers and search engines still read it. */
+      @media (min-width: 701px) {
+        #title {
+          position: absolute; width: 1px; height: 1px; overflow: hidden;
+          clip: rect(0 0 0 0); white-space: nowrap;
+        }
+      }
+
+      /* Role tag pinned under the 3D name */
+      .name-tag {
+        padding: 4px 10px;
+        font-size: clamp(14px, 1.5vw, 20px);
+        color: var(--accent);
+        background: var(--panel);
+        border: 3px solid var(--border);
+        text-shadow: 2px 2px 0 #000;
+        white-space: nowrap;
+        transition: opacity 0.6s;
+      }
+      body:not(.at-home) .name-tag, body.debug .name-tag { opacity: 0; }
+
+
+      /* Hint shown on the home view */
+      #hint {
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+        color: var(--text); background: var(--panel); border: 3px solid var(--border);
+        padding: 8px 16px; text-shadow: 2px 2px 0 #000; font-weight: bold;
+        transition: opacity 0.3s;
+      }
+      body:not(.at-home) #hint { opacity: 0; }
+
+      /* Nav bar shown inside the house */
+      #nav {
+        position: fixed; top: 16px; left: 0; right: 0; padding: 0 12px;
+        display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;
+        transition: opacity 0.3s;
+      }
+      #nav[hidden] { display: none; }
+      #nav-links { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+      #nav button.active { color: var(--accent); border-color: var(--accent); }
+      #location {
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+        color: var(--text); font-size: 28px; font-weight: bold; text-shadow: 3px 3px 0 #000;
+      }
+
+      /* While the camera travels: dim UI and block clicks */
+      body.moving #nav, body.moving #location { opacity: 0.3; pointer-events: none; }
+
+      /* Debug mode hides the tour UI */
+      body.debug #nav, body.debug #hint, body.debug #location, body.debug #title { display: none; }
+      /* Small screens: name goes top-center, and since the signpost doesn't fit
+         in a narrow view, the nav buttons show at the bottom on the home view too */
+      @media (max-width: 700px) {
+        #title { right: 0; left: 0; top: 4vh; text-align: center; }
+        #title h1 { font-size: 30px; }
+        #title h1 span { display: inline; }
+        #nav { top: auto; bottom: 16px; }
+        #nav button { font-size: 15px; padding: 7px 10px; }
+        body.at-home #btn-outside, body.at-home #btn-prev, body.at-home #btn-next { display: none; }
+        #hint { display: none; }
+        #location { bottom: auto; top: 16px; font-size: 22px; }
+      }
     </style>
   </head>
-  <body>
+  <body class="at-home">
+    <header id="title">
+      <h1><span>Carlos</span> <span>Humberto</span> <span>Jhon</span></h1>
+      <p>Computer Science Student</p>
+    </header>
+    <div id="hint">Click a sign to explore</div>
+
+    <nav id="nav" hidden>
+      <button id="btn-outside" title="Back outside (Esc)">⌂ Outside</button>
+      <button id="btn-prev" title="Previous (←)">◀</button>
+      <div id="nav-links"></div>
+      <button id="btn-next" title="Next (→)">▶</button>
+    </nav>
+    <div id="location"></div>
+    <dialog id="jukebox" aria-labelledby="music-title">
+      <header><h2 id="music-title">Jukebox</h2>
+        <button id="close-music" aria-label="Close jukebox">×</button>
+      </header>
+      <div id="discs"></div>
+      <div class="deck">
+        <div role="status" id="track-status">Select a disc to play</div>
+        <button id="play-music" disabled>Play</button>
+      </div>
+      <label>Volume <input id="volume" type="range" min="0" max="100" value="35"></label>
+    </dialog>
+
     <script type="module" src="/main.js"></script>
   </body>
 </html>
