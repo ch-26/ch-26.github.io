@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Carlos - Portfolio</title>
-    <style>:root{--panel:#1e1812d9;--border:#1b130c;--text:#f4ecd8;--accent:#ffd86b}body{background:#1c2a52;margin:0;font-family:Pixelify Sans,Courier New,monospace;overflow:hidden}#screen-layer{z-index:0;pointer-events:none;position:absolute;inset:0}#screen-layer iframe{pointer-events:none!important}canvas{z-index:1;display:block;position:absolute;top:0;left:0}#labels{z-index:2}#nav,#hint,#location,#title{z-index:10}#labels{pointer-events:none;position:absolute;inset:0}button{color:var(--text);background:var(--panel);border:3px solid var(--border);cursor:pointer;text-shadow:2px 2px #000;padding:8px 14px;font:500 17px Pixelify Sans,Courier New,monospace;box-shadow:inset -3px -3px #00000059,inset 3px 3px #ffffff26}button:hover,button:focus-visible{color:var(--accent);outline:none}.sign-label{pointer-events:auto;font-size:18px;transition:transform .15s,opacity .3s}.sign-label:hover{transform:scale(1.1)}body:not(.at-home) .sign-label{opacity:0;pointer-events:none}#title{text-align:right;pointer-events:none;color:#fff;text-shadow:4px 4px #3f3f3f;transition:opacity .6s,transform .6s;position:fixed;top:5vh;right:3.5vw}#title h1{letter-spacing:1px;margin:0;font-size:clamp(32px,5.4vw,76px);font-weight:700;line-height:.95}#title h1 span{display:block}#title p{color:var(--accent);background:var(--panel);border:3px solid var(--border);text-shadow:2px 2px #000;margin:14px 0 0;padding:4px 10px;font-size:clamp(16px,1.6vw,22px);display:inline-block}body:not(.at-home) #title{opacity:0;transform:translateY(-20px)}@media (width>=701px){#title{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}}.name-tag{color:var(--accent);background:var(--panel);border:3px solid var(--border);text-shadow:2px 2px #000;white-space:nowrap;padding:4px 10px;font-size:clamp(14px,1.5vw,20px);transition:opacity .6s}body:not(.at-home) .name-tag,body.debug .name-tag{opacity:0}#hint{color:var(--text);background:var(--panel);border:3px solid var(--border);text-shadow:2px 2px #000;padding:8px 16px;font-weight:700;transition:opacity .3s;position:fixed;bottom:24px;left:50%;transform:translate(-50%)}body:not(.at-home) #hint{opacity:0}#nav{flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:0 12px;transition:opacity .3s;display:flex;position:fixed;top:16px;left:0;right:0}#nav[hidden]{display:none}#nav-links{flex-wrap:wrap;justify-content:center;gap:6px;display:flex}#nav button.active{color:var(--accent);border-color:var(--accent)}#location{color:var(--text);text-shadow:3px 3px #000;font-size:28px;font-weight:700;position:fixed;bottom:24px;left:50%;transform:translate(-50%)}body.moving #nav,body.moving #location{opacity:.3;pointer-events:none}body.debug #nav,body.debug #hint,body.debug #location,body.debug #title{display:none}@media (width<=700px){#title{text-align:center;top:4vh;left:0;right:0}#title h1{font-size:30px}#title h1 span{display:inline}#nav{top:auto;bottom:16px}#nav button{padding:7px 10px;font-size:15px}body.at-home #btn-outside,body.at-home #btn-prev,body.at-home #btn-next,#hint{display:none}#location{font-size:22px;top:16px;bottom:auto}}</style>
-    <script type="module" crossorigin src="/assets/main-CWMImIcd.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/400-CG71O5Ew.js">
-    <link rel="stylesheet" crossorigin href="/assets/400-DkIhA6vp.css">
-    <link rel="stylesheet" crossorigin href="/assets/main-BFPHKus4.css">
+    <style>:root{--panel:#1e1812d9;--border:#1b130c;--text:#f4ecd8;--accent:#ffd86b}body{background:#1c2a52;margin:0;font-family:Minecraft,Courier New,monospace;overflow:hidden}#screen-layer{z-index:0;pointer-events:none;position:absolute;inset:0}#screen-layer iframe{pointer-events:none!important}canvas{z-index:1;display:block;position:absolute;top:0;left:0}#labels{z-index:2}.profile-link{cursor:pointer}#sword-tip{z-index:12;pointer-events:none;text-shadow:2px 2px #000;background:#130822f5;border:2px solid #6440a5;padding:6px 12px;font-size:20px;position:fixed;box-shadow:0 0 0 3px #0c0614}#nav,#hint,#location,#title{z-index:10}#labels{pointer-events:none;position:absolute;inset:0}button{color:var(--text);background:var(--panel);border:3px solid var(--border);cursor:pointer;text-shadow:2px 2px #000;padding:8px 14px;font:500 17px Minecraft,Courier New,monospace;box-shadow:inset -3px -3px #00000059,inset 3px 3px #ffffff26}button:hover,button:focus-visible{color:var(--accent);outline:none}.sign-label{pointer-events:auto;font-size:18px;transition:transform .15s,opacity .3s}.sign-label.is-lit,.sign-label:hover,.sign-label:focus-visible{color:var(--accent);border-color:var(--accent)}canvas.sign-hover{cursor:pointer}body:not(.at-home) .sign-label{opacity:0;pointer-events:none}#title{text-align:right;pointer-events:none;color:#fff;text-shadow:4px 4px #3f3f3f;transition:opacity .6s,transform .6s;position:fixed;top:5vh;right:3.5vw}#title h1{letter-spacing:1px;margin:0;font-size:clamp(32px,5.4vw,76px);font-weight:700;line-height:.95}#title h1 span{display:block}#title p{color:var(--accent);background:var(--panel);border:3px solid var(--border);text-shadow:2px 2px #000;margin:14px 0 0;padding:4px 10px;font-size:clamp(16px,1.6vw,22px);display:inline-block}body:not(.at-home) #title{opacity:0;transform:translateY(-20px)}@media (width>=701px){#title{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}}.name-tag{color:var(--accent);background:var(--panel);border:3px solid var(--border);text-shadow:2px 2px #000;white-space:nowrap;padding:4px 10px;font-size:clamp(14px,1.5vw,20px);transition:opacity .6s}body:not(.at-home) .name-tag,body.debug .name-tag{opacity:0}#hint{color:var(--text);background:var(--panel);border:3px solid var(--border);text-shadow:2px 2px #000;padding:8px 16px;font-weight:700;transition:opacity .3s;position:fixed;bottom:24px;left:50%;transform:translate(-50%)}body:not(.at-home) #hint{opacity:0}#nav{flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:0 12px;transition:opacity .3s;display:flex;position:fixed;top:16px;left:0;right:0}#nav[hidden]{display:none}#nav-links{flex-wrap:wrap;justify-content:center;gap:6px;display:flex}#nav button.active{color:var(--accent);border-color:var(--accent)}#location{color:var(--text);text-shadow:3px 3px #000;font-size:28px;font-weight:700;position:fixed;bottom:24px;left:50%;transform:translate(-50%)}body.moving #nav,body.moving #location{opacity:.3;pointer-events:none}body.debug #nav,body.debug #hint,body.debug #location,body.debug #title{display:none}@media (width<=700px){#title{text-align:center;top:4vh;left:0;right:0}#title h1{font-size:30px}#title h1 span{display:inline}#nav{top:auto;bottom:16px}#nav button{padding:7px 10px;font-size:15px}body.at-home #btn-outside,body.at-home #btn-prev,body.at-home #btn-next,#hint{display:none}#location{font-size:22px;top:16px;bottom:auto}}</style>
+    <script type="module" crossorigin src="/assets/main-Cycdtybd.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/fonts-ByxEqSf1.js">
+    <link rel="stylesheet" crossorigin href="/assets/fonts-5IPUsYJ6.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-Cdnsm3wU.css">
   </head>
   <body class="at-home">
     <header id="title">
@@ -24,6 +24,69 @@
       <button id="btn-next" title="Next (→)">▶</button>
     </nav>
     <div id="location"></div>
+    <dialog id="resume" aria-label="Carlos Humberto Jhon’s résumé">
+      <button id="close-resume" aria-label="Close book">×</button>
+      <div class="pages">
+        <section>
+          <div class="folio">Page 1 of 2</div>
+          <h2>Carlos Humberto Jhon</h2>
+          <p>Computer Science student interested in game development and interactive websites.</p>
+          <h3>Education</h3>
+          <p>John Abbott College<br>Computer Science Technology</p>
+          <h3>Technical skills</h3>
+          <p>JavaScript, Python, C#, Kotlin, SQL<br>React, Node.js, ASP.NET Core<br>Three.js, Godot, Blender, Git</p>
+        </section>
+        <section>
+          <div class="folio">Page 2 of 2</div>
+          <h2>Project experience</h2>
+          <h3>Hellbound</h3>
+          <p>Built a top-down roguelike with two classmates. I programmed room generation, enemy spawning and the doors that unlock when a room is clear.</p>
+          <h3>Interactive 3D portfolio</h3>
+          <p>I built this house in Minecraft, prepared the model in Blender and used Three.js to guide visitors through the rooms. I added clickable objects and embedded a working web page in the desk monitor.</p>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="chest" aria-labelledby="chest-title">
+      <header><h2 id="chest-title">Chest</h2>
+        <button id="close-chest" aria-label="Close chest">×</button>
+      </header>
+      <div class="items">
+        <button aria-label="About me" aria-pressed="true"><img src="data:image/webp;base64,UklGRjABAABXRUJQVlA4TCMBAAAvn8AnEH+gtpGkNvmR9w8RHaAmkiTlQoZnSN+/rdehqJEkZXmP+XVezr+ry/wHAOip4X3chWakESGp/58p02nbu9fth3Jy2uZaMAZwFIGB1GABC1jAAhawgAUsYKEWagELtYCFWriSSfb4hU9E/5m4bSQooQUhe3NvGG4ZP/CCJyQmZ+6h+o+Twhe4wg3OMPw8oJpuQjsNOvScT3gJaaouIqWVTfOMrVeXjtKo+QOpwF7EimmooQLa2jR1EQ+ojmHZlDJmGGronVdMCXUMZb1wh/TOk80L2ukH2seu6p+Qcqkg1IyQ6t+QpvaP0aLq1VbdwTxT+zipzx5DWS8chaGmYqretJqqb0RZfZRpPKV6oqw+yjSe1r7pKNNl6rRBgea2cQAA" alt=""></button>
+        <button aria-label="Games" aria-pressed="false"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgBAMAAAB54XoeAAAAHlBMVEUAAAAIJSAoHgtJNhUnspoOPzYrx6yJZydoTh4z68uk6/rmAAAAAXRSTlMAQObYZgAAAKFJREFUeF7t1UENwkAYhFEs1EItYAELWFgLWKiFuiUDCX/ZhGx64bLvE/Buk7n8J0mS7r8CAoEHa08t3T619FKvaUvTgkBgqct3RT/SmmYDgcBx11RzXBIQCOytLa2pPmtJQCDwbXWvVJ8FBAIPgysLCAQOBteBLU0GAoHjwfXgniYDgcDx4PrKmgAEAgeDGzQBCASeGBwQCFxTWUAg8FySnqjyYsiL27g/AAAAAElFTkSuQmCC" alt=""></button>
+        <button aria-label="This house" aria-pressed="false"><img src="data:image/webp;base64,UklGRtQAAABXRUJQVlA4TMgAAAAvn8AnEBK2kSQ5CYgYSOBtLEwyUCHga5d0t/YFWEvxJrqUxLZi1SIEHRgkHk2HvyUCdvUmUxrJVptu41eQZdTgkejUf7Rt20Z8IOmWnhAPSSz/U+Z3KN1tS5HC7fEDzQxAvUMzZ+LA70FhDXDTo1kUPbgbxd3mH+UGbPdQ79D19K9MuwtQ77g/N/K2onD5uBv1Ob93mbvLy3Zm27tRgdv3/JudG0C9M4wbQKALTq4FpIhAAgBED/S+0idgyIC9RidwrBH3GiJfBA==" alt=""></button>
+        <button aria-label="Outdoors" aria-pressed="false"><img src="data:image/webp;base64,UklGRuQAAABXRUJQVlA4TNcAAAAvlUAlEBK3sW03SoroQWVoe6AF+u+EuXy8XfO/XvaVkAWYJiGKYAD7s0hx27ZxOOldjZCnBui//Z8A3/x/4YZ43Mf5ksSDD9M8P8LTC3fp6C/iP5+wIwmroE3Ycf5C2FHmjgMThR39wc4RCBtimB2pirkhulk4P8FCkjkxzMLEMM9X2AOrYGCiMDBxoPB3pGTg74HM0wsThQ2xCjZEf9BzBnZhIFXBQOH8R0MUVjE3NAvnOzgxcKDQn/ScQeDAKthxfoRLRkScsL+I36B9p7uXjrN/RxYXAQA=" alt=""></button>
+        <button aria-label="Climbing" aria-pressed="false"><img src="/assets/Cobblestone-CSe90SmE.png" alt=""></button>
+      </div>
+      <h2>Inventory</h2>
+      <div class="story" aria-live="polite" aria-atomic="true">
+        <section><h3>Hey, I'm Carlos Humberto Jhon!</h3>
+          I'm a Computer Science student at John Abbott College. I love making games and learning new things. This house is where I got to do both.</section>
+        <section hidden><h3>Game Dev</h3>
+          I self taught myself how to use the Godot engine so I can start making my own game ideas!</section>
+        <section hidden><h3>From blocks to a browser</h3>
+          I built this house in Minecraft, prepared it in Blender, then brought it into Three.js. One of the trickiest parts was getting the camera through doorways without flying through walls.</section>
+        <section hidden><h3>Out on the trail</h3>
+          I love spending time in nature, no matter the season. I once went camping during winter, where I needed to build a snow shelter to sleep in.</section>
+        <section hidden><h3>Rock climbing and bouldering</h3>
+          I love rock climbing, especially bouldering. Problem solving the routes are always fun, and I love the feeling of needing to hold myself on the wall.</section>
+      </div>
+    </dialog>
+    <dialog id="jukebox" aria-labelledby="music-title">
+      <header><h2 id="music-title">Jukebox</h2>
+        <button id="close-music" aria-label="Close jukebox">×</button>
+      </header>
+      <div id="discs"></div>
+      <div class="deck">
+        <div role="status" id="track-status">Select a disc to play</div>
+        <button id="play-music" disabled>Play</button>
+      </div>
+      <div class="timeline">
+        <span id="elapsed">0:00</span>
+        <input id="seek" aria-label="Track position" type="range" min="0" max="0" step="0.1" value="0" disabled>
+        <span id="duration">–:––</span>
+      </div>
+      <label>Volume <input id="volume" type="range" min="0" max="100" value="35"></label>
+    </dialog>
 
   </body>
 </html>
