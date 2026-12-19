@@ -2,12 +2,15 @@
 // position = where the camera is, target = a point it looks toward, fov = field of view.
 export const STOPS = {
   home:          { position: [-7.29, 4.11, 16.68], target: [-3.19, 6.13, 3.57],  fov: 90 },
-  entrance:      { position: [3.27, 2.18, 5.99],   target: [3.28, 2.17, 5.61],   fov: 90 },
-  insideDoor:    { position: [3.27, 2.53, 2.27],   target: [3.3, 3.96, -7.44],   fov: 90 },
+  // Line up before the doorway so the curve can't swing into the right jamb.
+  // The open door and opposite wall leave a gap from x=2.808 to x=3.621.
+  approach:      { position: [3.215, 2.18, 8.5],  target: [3.215, 2.18, 4],    fov: 90 },
+  entrance:      { position: [3.215, 2.18, 5.99], target: [3.215, 2.18, 2],    fov: 90 },
+  insideDoor:    { position: [3.215, 2.22, 2.27], target: [3.215, 2.22, -7.44], fov: 90 },
 
   // Hallway, ground floor (in-between spots so the camera turns in the hall, not in a wall)
   hallToDesk:    { position: [3.21, 2.07, -0.06],  target: [2.64, 2.04, -0.06],  fov: 90 },
-  hallToRoom:    { position: [2.08, 2.11, -0.08],  target: [2.64, 2.04, -0.06],  fov: 90 },
+  hallToRoom:    { position: [3.215, 2.11, -0.08], target: [6.7, 2.08, -0.06], fov: 90 },
 
   // Ground floor, left: desk
   deskEntrance:  { position: [-0.48, 2.2, -0.06],  target: [-29.53, 2.85, 0.04], fov: 90 },
@@ -36,7 +39,8 @@ export const STOPS = {
 // through the door / ladder instead of flying through walls.
 export const PARENT = {
   home: null,
-  entrance: 'home',
+  approach: 'home',
+  entrance: 'approach',
   insideDoor: 'entrance',
   hallToDesk: 'insideDoor',
   deskEntrance: 'hallToDesk',
@@ -64,9 +68,12 @@ export const DESTINATIONS = [
   { id: 'socials', label: 'Contact' },
 ];
 
-// Signpost boards outside (positions measured from the model): which board goes where.
+// Centers of the three front faces, from top to bottom.
 export const SIGNS = [
-  { label: 'Projects', goTo: 'monitor', position: [-7.88, 5.5, 15.0] },
-  { label: 'About Me', goTo: 'room',    position: [-7.88, 4.65, 15.0] },
-  { label: 'Contact',  goTo: 'socials', position: [-7.88, 3.45, 15.0] },
+  { position: [-7.879, 5.56, 15.032], yaw: 0,
+    lines: [{ label: 'Projects', goTo: 'monitor' }, { label: 'Library', goTo: 'lectern' }] },
+  { position: [-7.86, 4.56, 15.03], yaw: Math.PI / 8,
+    lines: [{ label: 'About Me', goTo: 'room' }, { label: 'Music', goTo: 'music' }] },
+  { position: [-7.86, 3.56, 15.03], yaw: Math.PI / 8,
+    lines: [{ label: 'Contact', goTo: 'socials' }, { label: 'GitHub', url: 'https://github.com/ch-26' }] },
 ];

@@ -1,9 +1,8 @@
-import '@fontsource/pixelify-sans/400.css';
-import '@fontsource/pixelify-sans/700.css';
+import './fonts.css';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { STOPS, DESTINATIONS, SIGNS } from './stops.js';
+import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import { STOPS, DESTINATIONS } from './stops.js';
 import { CameraTour } from './cameraTour.js';
 import { setupDebugTools } from './debugTools.js';
 import { setupLighting, setupModelLighting } from './lighting.js';
@@ -11,6 +10,8 @@ import { loadName3D, applyNamePlacement, animateName, NAME_PLACEMENT } from './n
 import { setupMonitorScreen } from './monitorScreen.js';
 import { createSnow } from './snow.js';
 import { setupJukebox } from './jukebox.js';
+import { setupChest } from './chest.js';
+import { setupResume } from './resume.js';
 import { setupSwords } from './swords.js';
 import { setupSigns } from './signs.js';
 
@@ -28,7 +29,7 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 document.body.appendChild(renderer.domElement);
 
-// Second renderer that keeps HTML elements (the sign labels) glued to 3D positions
+// Second renderer that keeps HTML elements (the name subtitle) glued to 3D positions
 const labelRenderer = new CSS2DRenderer();
 labelRenderer.setSize(window.innerWidth, window.innerHeight);
 labelRenderer.domElement.id = 'labels';
@@ -81,11 +82,13 @@ new GLTFLoader().load(
       }
     });
     scene.add(model);
+    addBedroomPortrait(model);
     if (!DEBUG) setupJukebox(model, camera, renderer.domElement);
+    if (!DEBUG) setupChest(model, camera, renderer.domElement, tour);
+    if (!DEBUG) setupResume(model, camera, renderer.domElement, tour);
     if (!DEBUG) updateSwords = setupSwords(model, camera, renderer.domElement, tour);
     updateSnow = createSnow(scene, model);
     lighting.lamps = setupModelLighting(model, scene);
-    if (!DEBUG) updateSigns = setupSigns(model, camera, renderer.domElement, tour);
 
     // Real web page (monitor.html) on the monitor screen
     monitorScreen = setupMonitorScreen(model, { camera, canvas: renderer.domElement });
@@ -101,6 +104,34 @@ new GLTFLoader().load(
 );
 
 let monitorScreen = null; // set once the house loads
+
+// Keep the square painting's outer edge and crop the portrait in texture space.
+function addBedroomPortrait(model) {
+  let painting;
+  model.traverse(mesh => {
+    if (mesh.material?.name === 'minecraft_painting-match') painting = mesh;
+  });
+  if (!painting) return;
+
+  const url = new URL('./assets/images/meOnPainting.png', import.meta.url).href;
+  new THREE.TextureLoader().load(url, texture => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const { width, height } = texture.image;
+    const side = Math.min(width, height);
+    texture.repeat.set(side / width, side / height);
+    // The face is slightly left of center in the original photo.
+    texture.offset.set((width * 0.46 - side / 2) / width, (1 - side / height) / 2);
+    const bounds = new THREE.Box3().setFromObject(painting);
+    const portrait = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.875, 0.875),
+      new THREE.MeshBasicMaterial({ map: texture, toneMapped: false })
+    );
+    bounds.getCenter(portrait.position);
+    portrait.position.x -= 0.002;
+    portrait.rotation.y = -Math.PI / 2;
+    scene.add(portrait);
+  });
+}
 let updateSwords;
 let updateSigns;
 let updateSnow = null;
@@ -157,16 +188,7 @@ function setupTourUI() {
   const navLinks = document.querySelector('#nav-links');
   const locationEl = document.querySelector('#location');
 
-  // Sign labels: HTML buttons pinned to each signpost board
-  for (const sign of SIGNS) {
-    const button = document.createElement('button');
-    button.className = 'sign-label';
-    button.textContent = sign.label;
-    button.addEventListener('click', () => travel(sign.goTo));
-    const label = new CSS2DObject(button);
-    label.position.set(...sign.position);
-    scene.add(label);
-  }
+  updateSigns = setupSigns(camera, tour, travel);
 
   // Inside-the-house nav bar: one button per destination
   for (const dest of DESTINATIONS) {
@@ -183,7 +205,7 @@ function setupTourUI() {
 
   // Keyboard: arrows = previous/next room, Escape = back outside
   window.addEventListener('keydown', (e) => {
-    if (document.querySelector('#jukebox').open) return;
+    if (document.querySelector('dialog[open]')) return;
     if (e.key === 'ArrowRight') step(1);
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'Escape') travel('home');
@@ -224,6 +246,18 @@ function setupTourUI() {
     nav.hidden = atHome && !narrowScreen.matches;
     const dest = DESTINATIONS.find((d) => d.id === tour.current);
     locationEl.textContent = dest ? dest.label : '';
+    if (tour.current === 'lectern') {
+      const hint = document.createElement('button');
+      hint.textContent = 'Read résumé';
+      hint.id = 'read-resume';
+      locationEl.replaceChildren(hint);
+    }
+    if (tour.current === 'room') {
+      const hint = document.createElement('button');
+      hint.textContent = 'Open the chest';
+      hint.id = 'open-chest';
+      locationEl.replaceChildren(hint);
+    }
     navLinks.querySelectorAll('button').forEach((b) => {
       b.classList.toggle('active', b.dataset.stop === tour.current);
     });
@@ -235,7 +269,7 @@ function setupTourUI() {
   const maxAngle = THREE.MathUtils.degToRad(2);
   const euler = new THREE.Euler();
   window.addEventListener('pointermove', (e) => {
-    if (document.querySelector('#jukebox').open) return;
+    if (document.querySelector('dialog[open]')) return;
     const x = (e.clientX / window.innerWidth) * 2 - 1;
     const y = (e.clientY / window.innerHeight) * 2 - 1;
     euler.set(-y * maxAngle, -x * maxAngle, 0, 'YXZ');
@@ -256,6 +290,7 @@ window.addEventListener('resize', () => {
 // ---------- Loop ----------
 renderer.setAnimationLoop((time) => {
   updateSnow?.(time);
+  lighting.clouds.position.x = 12 * Math.sin(time * 0.000025);
   animateName(name3D, time);
   if (controls) controls.update();
   if (tour) tour.update();

@@ -1,6 +1,5 @@
 // Script for the page shown on the monitor (monitor.html)
-import '@fontsource/pixelify-sans/400.css';
-import '@fontsource/pixelify-sans/500.css';
+import './fonts.css';
 
 // Simple tabs: show one <section> at a time
 const buttons = document.querySelectorAll('nav button');

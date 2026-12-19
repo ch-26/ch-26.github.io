@@ -45,6 +45,8 @@ export function setupLighting(scene, renderer) {
   scene.fog = new THREE.Fog(SKY_COLOR, P.fogNear, P.fogFar);
 
   scene.add(createSkyDome(P.skyTop, P.skyHorizon));
+  const clouds = createClouds();
+  scene.add(clouds);
   if (P.stars) scene.add(createStars());
 
   // Fill light: so shadows/interiors aren't pitch black
@@ -68,10 +70,42 @@ export function setupLighting(scene, renderer) {
   // A visible moon in the sky, in the same direction the moonlight comes from
   if (P.moon) scene.add(createMoon(new THREE.Vector3(...P.sunPosition)));
 
-  return { hemi, sun, preset: P };
+  return { hemi, sun, clouds, preset: P };
 }
 
 // ---------- Sky pieces ----------
+// Each cloud is a stepped footprint of adjoining strips, drawn in one batch.
+function createClouds() {
+  const box = new THREE.BoxGeometry();
+  const normals = box.attributes.normal;
+  const colors = [];
+  for (let i = 0; i < normals.count; i++) {
+    const shade = normals.getY(i) < 0 ? 0.52 : normals.getX(i) ? 0.75 : 1;
+    colors.push(shade, shade, shade);
+  }
+  box.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  const material = new THREE.MeshBasicMaterial({
+    color: ACTIVE === 'night' ? '#354773' : '#ffffff',
+    vertexColors: true, fog: false, toneMapped: false,
+  });
+  // x, altitude, z, followed by the offset and width of each strip
+  const banks = [
+    [-58, 32, -33, [[0, 17], [-4, 30], [3, 13]]],
+    [-31, 35, -63, [[0, 12], [6, 22]]],
+    [6, 37, -37, [[0, 16], [-6, 27], [1, 10]]],
+    [44, 30, -65, [[0, 20], [7, 31], [5, 14]]],
+    [61, 32, -17, [[0, 12], [-5, 24], [0, 16]]],
+    [49, 36, 26, [[0, 24], [6, 13]]],
+    [-40, 28, 9, [[0, 20], [-4, 11]]],
+  ];
+  const strips = banks.flatMap(([x, y, z, rows]) => rows.map(([offset, width], i) =>
+    new THREE.Matrix4().makeScale(width, 2, 5).setPosition(x + offset, y, z + i * 5)
+  ));
+  const clouds = new THREE.InstancedMesh(box, material, strips.length);
+  strips.forEach((matrix, i) => clouds.setMatrixAt(i, matrix));
+  return clouds;
+}
+
 // Big inside-out sphere with a vertical gradient (horizon color -> top color)
 function createSkyDome(top, horizon) {
   const material = new THREE.ShaderMaterial({

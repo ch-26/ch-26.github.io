@@ -21,7 +21,7 @@
       body {
         background: var(--bg);
         color: var(--text);
-        font-family: 'Pixelify Sans', monospace;
+        font-family: Minecraft, monospace;
         display: flex;
         flex-direction: column;
         overflow: hidden;
@@ -50,7 +50,7 @@
         border-bottom: 3px solid var(--border);
       }
       nav button {
-        font: 500 20px 'Pixelify Sans', monospace;
+        font: 500 20px Minecraft, monospace;
         color: var(--muted);
         background: none;
         border: 3px solid transparent;
@@ -73,7 +73,7 @@
       .lead { margin: 0 0 24px; color: var(--muted); font-size: 19px; }
 
       /* Project cards */
-      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
       .card {
         display: flex; flex-direction: column; gap: 10px;
         background: var(--panel);
@@ -108,7 +108,6 @@
       .skills { display: flex; flex-wrap: wrap; gap: 10px; }
       .skills span { font-size: 19px; padding: 6px 12px; background: var(--panel); border: 3px solid var(--border); }
 
-      .placeholder { outline: 2px dashed #f85149; outline-offset: 2px; } /* marks text to replace */
     </style>
   </head>
   <body>
@@ -125,7 +124,6 @@
     </nav>
 
     <main>
-      <!-- PROJECTS: replace the dashed-outlined text, then remove class="placeholder" -->
       <section id="projects">
         <h1><span class="prompt">&gt;</span> Projects</h1>
         <p class="lead">A few things I've built on my own and with teammates.</p>
@@ -139,37 +137,28 @@
             </div>
           </article>
           <article class="card">
-            <h2 class="placeholder">Project Two</h2>
-            <p class="placeholder">One or two sentences on what it does and what you learned building it.</p>
-            <div class="tags"><span>React</span><span>PostgreSQL</span></div>
+            <h2>Interactive 3D Portfolio</h2>
+            <p>I built this house in Minecraft and prepared it in Blender. In Three.js, I mapped camera paths between rooms and put a working web page on the monitor you're using now.</p>
+            <div class="tags"><span>Three.js</span><span>Blender</span><span>JavaScript</span></div>
             <div class="links">
-              <a href="https://github.com/ch-26" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://ch-26.github.io/" target="_blank" rel="noopener">Live site</a>
             </div>
           </article>
-          <article class="card">
-            <h2 class="placeholder">Project Three</h2>
-            <p class="placeholder">One or two sentences on what it does and what you learned building it.</p>
-            <div class="tags"><span>Godot</span><span>GDScript</span></div>
-            <div class="links">
-              <a href="https://github.com/ch-26" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </article>
+
         </div>
       </section>
 
       <section id="experience" hidden>
         <h1><span class="prompt">&gt;</span> Experience</h1>
-        <p class="lead">Where I've worked and what I did there.</p>
+        <p class="lead">Project experience</p>
         <ul class="timeline">
           <li>
-            <div class="when placeholder">Dates</div>
-            <h3 class="placeholder">Role · Company</h3>
-            <p class="placeholder">What you worked on, in one line.</p>
+            <h3>Hellbound · Game development</h3>
+            <p>Worked with two classmates to build a roguelike. I programmed room generation, enemy spawning and door locks.</p>
           </li>
           <li>
-            <div class="when placeholder">Dates</div>
-            <h3 class="placeholder">Role · Company</h3>
-            <p class="placeholder">What you worked on, in one line.</p>
+            <h3>Interactive 3D Portfolio · Web development</h3>
+            <p>Built a guided Three.js tour with interactive objects, camera paths and an embedded web page.</p>
           </li>
         </ul>
       </section>
@@ -179,16 +168,14 @@
         <p class="lead">Where I'm studying.</p>
         <ul class="timeline">
           <li>
-            <div class="when placeholder">Years</div>
             <h3>Computer Science Technology · John Abbott College</h3>
-            <p class="placeholder">Highlights: courses, projects, awards.</p>
           </li>
         </ul>
       </section>
 
       <section id="skills" hidden>
         <h1><span class="prompt">&gt;</span> Skills</h1>
-        <p class="lead">Languages and tools I use. <span class="placeholder">Edit this list to match yours.</span></p>
+        <p class="lead">Languages and tools I use.</p>
         <div class="skills">
           <span>JavaScript</span><span>Python</span><span>C#</span><span>Kotlin</span>
           <span>React</span><span>Node.js</span><span>ASP.NET Core</span><span>SQL</span>

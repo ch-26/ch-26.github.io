@@ -1,0 +1,40 @@
+.book-hover { cursor: pointer; }
+#resume {
+  width: min(540px, 96vw, 76dvh);
+  aspect-ratio: 292 / 360;
+  padding: 0;
+  border: none;
+  background: transparent url('./assets/images/Book_and_Quill_Page_Blank_Mid.png') center / 100% 100% no-repeat;
+  box-shadow: none;
+  color: #2c1c14;
+  font-size: clamp(14px, min(3.65vw, 2.5dvh), 18px);
+  line-height: 1.4;
+}
+#resume .pages { position: absolute; inset: 8% 10% 14% 13%; overflow-y: auto; scrollbar-width: thin; }
+#resume .folio { text-align: center; color: #855c38; font-size: .9em; margin-bottom: 1.2em; }
+#resume h2 { font-size: 1.16em; text-shadow: none; }
+#resume h3 { font-size: 1em; color: #78431f; margin: 1em 0 0; }
+#resume p { margin: .4em 0 0; }
+#resume button {
+  position: absolute; background: transparent; border: none; box-shadow: none;
+  color: #57361d; text-shadow: none; padding: 0;
+}
+#close-resume { right: 7%; top: 5%; width: 10%; height: 8%; font-size: 22px; }
+#prev-page, #next-page { bottom: 5%; width: 20%; height: 10%; }
+#prev-page { left: 14%; }
+#next-page { right: 16%; }
+#resume button:disabled { cursor: default; }
+#resume button:enabled:is(:hover,:focus-visible) { outline: 2px solid #996942; outline-offset: -3px; }
+#resume button:enabled:not(#close-resume)::after {
+  content: '';
+  display: block;
+  margin: auto;
+  width: 62%;
+  height: 55%;
+  background: #864d27;
+  clip-path: polygon(0 40%, 60% 40%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%);
+}
+#prev-page::after { transform: scaleX(-1); }
+@media (orientation: landscape) and (max-height: 500px) {
+  #resume { width: min(94vw, 480px); max-height: 96dvh; aspect-ratio: auto; height: 96dvh; }
+}
