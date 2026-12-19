@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 const profiles = {
-  linkedin: { label: 'LinkedIn', color: 0x28cecf, url: '' },
+  linkedin: { label: 'LinkedIn', color: 0x28cecf, url: 'https://www.linkedin.com/in/carlos-humberto-jhon/' },
   github: { label: 'GitHub', color: 0xffebbf, url: 'https://github.com/ch-26' },
 };
 

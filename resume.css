@@ -24,17 +24,8 @@
 #prev-page { left: 14%; }
 #next-page { right: 16%; }
 #resume button:disabled { cursor: default; }
-#resume button:enabled:is(:hover,:focus-visible) { outline: 2px solid #996942; outline-offset: -3px; }
-#resume button:enabled:not(#close-resume)::after {
-  content: '';
-  display: block;
-  margin: auto;
-  width: 62%;
-  height: 55%;
-  background: #864d27;
-  clip-path: polygon(0 40%, 60% 40%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%);
-}
-#prev-page::after { transform: scaleX(-1); }
+#resume button:focus-visible { outline: 2px solid #996942; outline-offset: -3px; }
+#resume button:hover:not(:focus-visible) { outline: none; }
 @media (orientation: landscape) and (max-height: 500px) {
   #resume { width: min(94vw, 480px); max-height: 96dvh; aspect-ratio: auto; height: 96dvh; }
 }
